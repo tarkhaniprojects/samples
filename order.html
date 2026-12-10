@@ -72,10 +72,7 @@
     <div class="layout">
       <section class="form-card">
         <h2 class="section-title">فرم سفارش پروژه</h2>
-        <form id="orderForm" action="https://formsubmit.co/alireza.tarkhani@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="درخواست سفارش پروژه جدید از وب‌سایت آرتاوب">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="true">
+        <form id="orderForm">
           <div class="fields">
             <div class="field">
               <label for="fullname">نام و نام خانوادگی *</label>
@@ -134,7 +131,7 @@
             <button type="submit">ثبت درخواست پروژه <span aria-hidden="true">←</span></button>
             <span class="submit-note">ثبت درخواست به‌معنای پذیرش هزینه یا تعهد انجام پروژه نیست.</span>
           </div>
-          <div class="success" id="successMessage" role="status">در حال انتقال به سامانه امن دریافت درخواست هستید. پس از ارسال، پیام تأیید را دنبال کنید.</div>
+          <div class="success" id="successMessage" role="status">اطلاعات فرم بررسی شد. برای دریافت درخواست‌ها، باید فرم به رایانامه یا سامانه دریافت سفارش متصل شود.</div>
         </form>
       </section>
 
@@ -152,9 +149,65 @@
     </div>
     <footer>© ARTAWEB — طراحی و توسعه وب‌سایت و اپلیکیشن</footer>
   </main>
-  <script>
-    // فرم پس از اعتبارسنجی مرورگر، اطلاعات را از راه FormSubmit به رایانامه شما می‌فرستد.
-    // برای فعال‌سازی، نخستین درخواست آزمایشی را ارسال و پیوند تأیید FormSubmit را در ایمیل باز کنید.
-  </script>
+ 
+<script>
+  const scriptURL = "https://script.google.com/macros/s/AKfycbyqF6g203V4BEqiwNGVDlN0DIhlpFx4DQgMsnxN_w7O4vyYv4LIDOZjew8bj85JxHlz6A/exec";
+
+  const form = document.getElementById("orderForm");
+  const successMessage = document.getElementById("successMessage");
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const originalButtonText = submitButton.innerHTML;
+
+    const payload = {
+      name: document.getElementById("fullname").value.trim(),
+      phone: document.getElementById("phone").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      project: document.getElementById("project").value,
+      budget: document.getElementById("budget").value,
+      deadline: document.getElementById("deadline").value,
+      message: document.getElementById("details").value.trim()
+    };
+
+    submitButton.disabled = true;
+    submitButton.innerHTML = "در حال ارسال درخواست...";
+    successMessage.style.display = "none";
+
+    try {
+      await fetch(scriptURL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      successMessage.textContent =
+        "درخواست از مرورگر ارسال شد. برای اطمینان از ثبت نهایی، رایانامه خود را بررسی کنید.";
+
+      successMessage.style.display = "block";
+      successMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+
+    } catch (error) {
+      successMessage.textContent =
+        "ارسال درخواست با مشکل مواجه شد. اتصال اینترنت را بررسی و دوباره تلاش کنید.";
+
+      successMessage.style.display = "block";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.innerHTML = originalButtonText;
+    }
+  });
+</script>
+
 </body>
 </html>
