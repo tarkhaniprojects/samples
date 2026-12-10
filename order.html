@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>سفارش پروژه | ARTAWEB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b1220;--panel:#111c2e;--panel2:#0d1728;--line:rgba(255,255,255,.1);--muted:#9aa9bd;--text:#f4f7fb;--accent:#5eead4;--accent2:#38bdf8}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Vazirmatn",Tahoma,sans-serif;background:radial-gradient(circle at 12% 8%,rgba(56,189,248,.13),transparent 28%),radial-gradient(circle at 88% 80%,rgba(94,234,212,.1),transparent 30%),var(--bg);color:var(--text);min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1100px,calc(100% - 36px));margin:auto;padding:30px 0 55px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:42px}
+    .brand{font-size:22px;font-weight:800;letter-spacing:1.5px}.brand span{color:var(--accent)}
+    .back{color:#c5d1df;font-size:13px;border:1px solid var(--line);padding:9px 15px;border-radius:30px;transition:.2s}
+    .back:hover{border-color:var(--accent);color:var(--accent)}
+    .intro{text-align:center;max-width:690px;margin:0 auto 30px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:12px;font-weight:600;background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.18);padding:7px 13px;border-radius:30px}
+    h1{font-size:clamp(28px,5vw,42px);margin:17px 0 10px;line-height:1.5}
+    .intro p{color:var(--muted);font-size:14px;line-height:2;margin:0}
+    .layout{display:grid;grid-template-columns: minmax(0,1fr) 300px;gap:20px;align-items:start}
+    .form-card,.side-card{background:linear-gradient(145deg,rgba(20,34,54,.97),rgba(13,23,40,.97));border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 70px rgba(0,0,0,.22)}
+    .form-card{padding:clamp(20px,4vw,34px)}
+    .side-card{padding:24px;position:sticky;top:20px}
+    .section-title{font-size:16px;font-weight:700;margin:0 0 20px;display:flex;align-items:center;gap:10px}
+    .section-title:before{content:"";width:4px;height:19px;border-radius:5px;background:var(--accent)}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 16px}
+    .field{display:flex;flex-direction:column;gap:8px}
+    .field.full{grid-column:1/-1}
+    label{font-size:13px;color:#dce5ef;font-weight:500}
+    input,select,textarea{width:100%;border:1px solid rgba(255,255,255,.12);background:rgba(5,13,25,.55);color:var(--text);border-radius:11px;padding:13px 14px;font:inherit;font-size:13px;outline:none;transition:.2s}
+    input::placeholder,textarea::placeholder{color:#718198}
+    select{color:#dce5ef}
+    select option{background:#111c2e;color:#fff}
+    input:focus,select:focus,textarea:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(56,189,248,.1)}
+    textarea{min-height:125px;resize:vertical;line-height:1.9}
+    .hint{font-size:11px;color:#7f91a8;line-height:1.8}
+    .submit-row{display:flex;align-items:center;gap:15px;margin-top:23px;flex-wrap:wrap}
+    button{border:0;border-radius:11px;padding:13px 25px;background:linear-gradient(100deg,var(--accent),#7dd3fc);color:#09202b;font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:.2s}
+    button:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(94,234,212,.18)}
+    .submit-note{font-size:11px;color:#8192a8}
+    .side-card h2{font-size:17px;margin:0 0 12px}
+    .side-card>p{font-size:12px;line-height:2;color:var(--muted);margin:0 0 22px}
+    .step{display:flex;gap:12px;margin:18px 0}
+    .num{width:29px;height:29px;flex:0 0 29px;border-radius:9px;display:grid;place-items:center;color:var(--accent);background:rgba(94,234,212,.1);font-size:12px;font-weight:800}
+    .step strong{display:block;font-size:12px;margin:1px 0 4px}
+    .step span{display:block;color:var(--muted);font-size:11px;line-height:1.8}
+    .side-foot{border-top:1px solid var(--line);padding-top:17px;margin-top:20px;color:#9aabc0;font-size:11px;line-height:2}
+    .success{display:none;margin-top:18px;padding:13px 15px;border:1px solid rgba(94,234,212,.3);background:rgba(94,234,212,.08);color:#b9fff2;border-radius:11px;font-size:12px;line-height:1.9}
+    footer{text-align:center;color:#687990;font-size:11px;margin-top:28px}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.side-card{position:static;order:2}.side-card .steps{display:grid;grid-template-columns:1fr 1fr;gap:4px 15px}}
+    @media(max-width:560px){.wrap{width:min(100% - 24px,1100px);padding-top:20px}header{margin-bottom:30px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.form-card{border-radius:17px}.side-card{border-radius:17px}.side-card .steps{grid-template-columns:1fr}.submit-row button{width:100%}.submit-note{width:100%;text-align:center}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="آرتاوب">ARTA<span>WEB</span></a>
+      <a class="back" href="index.html">بازگشت به صفحه اصلی ←</a>
+    </header>
+
+    <section class="intro">
+      <span class="eyebrow">شروع یک همکاری تازه</span>
+      <h1>پروژه‌تان را به ما بسپارید</h1>
+      <p>برای دریافت پیشنهاد و برآورد هزینه، فرم زیر را تکمیل کنید. پس از بررسی درخواست، برای گفت‌وگو و هماهنگی با شما تماس می‌گیریم.</p>
+    </section>
+
+    <div class="layout">
+      <section class="form-card">
+        <h2 class="section-title">فرم سفارش پروژه</h2>
+        <form id="orderForm" action="https://formsubmit.co/alireza.tarkhani@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="درخواست سفارش پروژه جدید از وب‌سایت آرتاوب">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="true">
+          <div class="fields">
+            <div class="field">
+              <label for="fullname">نام و نام خانوادگی *</label>
+              <input id="fullname" name="fullname" type="text" placeholder="نام شما" required>
+            </div>
+            <div class="field">
+              <label for="phone">شماره تماس *</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷" required>
+            </div>
+            <div class="field">
+              <label for="email">نشانی رایانامه</label>
+              <input id="email" name="email" type="email" placeholder="example@email.com">
+            </div>
+            <div class="field">
+              <label for="project">نوع پروژه *</label>
+              <select id="project" name="project" required>
+                <option value="" selected disabled>نوع پروژه را برگزینید</option>
+                <option>طراحی وب‌سایت شرکتی</option>
+                <option>طراحی فروشگاه اینترنتی</option>
+                <option>طراحی وب‌سایت شخصی یا رزومه</option>
+                <option>طراحی وب‌سایت پزشکی و درمانی</option>
+                <option>طراحی و ساخت اپلیکیشن اندروید</option>
+                <option>بازطراحی یا بهینه‌سازی وب‌سایت</option>
+                <option>پشتیبانی و توسعه وب‌سایت</option>
+                <option>سایر موارد</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="budget">بودجه پیش‌بینی‌شده</label>
+              <select id="budget" name="budget">
+                <option value="" selected>هنوز مشخص نیست</option>
+                <option>کمتر از ۱۰ میلیون تومان</option>
+                <option>۱۰ تا ۲۰ میلیون تومان</option>
+                <option>۲۰ تا ۴۰ میلیون تومان</option>
+                <option>۴۰ تا ۷۰ میلیون تومان</option>
+                <option>بیشتر از ۷۰ میلیون تومان</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="deadline">زمان موردنظر برای انجام</label>
+              <select id="deadline" name="deadline">
+                <option value="" selected>محدودیت زمانی ندارم</option>
+                <option>کمتر از یک هفته</option>
+                <option>۱ تا ۲ هفته</option>
+                <option>۲ تا ۴ هفته</option>
+                <option>بیش از یک ماه</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="details">شرح نیازمندی‌ها و توضیحات پروژه *</label>
+              <textarea id="details" name="details" placeholder="درباره ایده، امکانات موردنیاز، نمونه‌های دلخواه یا هر نکته‌ای که به شناخت بهتر پروژه کمک می‌کند بنویسید..." required></textarea>
+              <span class="hint">هرچه توضیحات دقیق‌تری بنویسید، برآورد و پیشنهاد مناسب‌تری دریافت خواهید کرد.</span>
+            </div>
+          </div>
+          <div class="submit-row">
+            <button type="submit">ثبت درخواست پروژه <span aria-hidden="true">←</span></button>
+            <span class="submit-note">ثبت درخواست به‌معنای پذیرش هزینه یا تعهد انجام پروژه نیست.</span>
+          </div>
+          <div class="success" id="successMessage" role="status">در حال انتقال به سامانه امن دریافت درخواست هستید. پس از ارسال، پیام تأیید را دنبال کنید.</div>
+        </form>
+      </section>
+
+      <aside class="side-card">
+        <h2>پس از ثبت درخواست چه می‌شود؟</h2>
+        <p>فرآیند همکاری در آرتاوب روشن و گام‌به‌گام پیش می‌رود.</p>
+        <div class="steps">
+          <div class="step"><div class="num">۱</div><div><strong>بررسی درخواست</strong><span>نیازمندی‌ها و جزئیات پروژه بررسی می‌شود.</span></div></div>
+          <div class="step"><div class="num">۲</div><div><strong>گفت‌وگو و نیازسنجی</strong><span>برای روشن‌شدن دامنه کار با شما هماهنگ می‌کنیم.</span></div></div>
+          <div class="step"><div class="num">۳</div><div><strong>برآورد هزینه و زمان</strong><span>پیشنهاد انجام پروژه به شما ارائه می‌شود.</span></div></div>
+          <div class="step"><div class="num">۴</div><div><strong>آغاز همکاری</strong><span>پس از توافق، کار طبق برنامه آغاز می‌شود.</span></div></div>
+        </div>
+        <div class="side-foot">آرتاوب؛ همراه شما در مسیر حضور حرفه‌ای در دنیای دیجیتال.</div>
+      </aside>
+    </div>
+    <footer>© ARTAWEB — طراحی و توسعه وب‌سایت و اپلیکیشن</footer>
+  </main>
+  <script>
+    // فرم پس از اعتبارسنجی مرورگر، اطلاعات را از راه FormSubmit به رایانامه شما می‌فرستد.
+    // برای فعال‌سازی، نخستین درخواست آزمایشی را ارسال و پیوند تأیید FormSubmit را در ایمیل باز کنید.
+  </script>
+</body>
+</html>
