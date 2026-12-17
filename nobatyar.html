@@ -440,6 +440,154 @@ tbody tr:last-child td{border-bottom:0}
   .search{max-width:none}
 }
 
+/* اصلاح نهایی عرض صفحه در موبایل */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .brand,
+  .nav {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .nav button {
+    flex: 0 0 auto;
+  }
+
+  .main {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-right: 12px;
+    padding-left: 12px;
+    overflow-x: hidden;
+  }
+
+  .topbar {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .today-label {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .welcome {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .stats {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat,
+  .panel,
+  .page {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .panel-head {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .toolbar {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .search {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .modal {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .main {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .stats {
+    gap: 7px;
+  }
+
+  .stat {
+    padding: 10px;
+  }
+
+  .stat-title {
+    font-size: 11px;
+  }
+
+  .stat strong {
+    font-size: 18px;
+  }
+
+  .welcome {
+    padding: 14px;
+  }
+
+  .topbar h2 {
+    font-size: 17px;
+  }
+}
 
 /* اصلاح نمایش تمام‌صفحه نوبت‌یار در موبایل و اندروید */
 
