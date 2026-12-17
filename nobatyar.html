@@ -279,6 +279,56 @@ function showPage(page) {
     renderAllAppointments();
   }
 }
+    
+const STORAGE_KEY = "nobatyar_data_v1";
+
+let appointments = [];
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  appointments = Array.isArray(saved) ? saved : [];
+} catch (error) {
+  appointments = [];
+}
+
+function saveAppointments() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(appointments));
+}
+
+function renderAllAppointments() {
+  const list = document.querySelector("#allAppointmentsList");
+  if (!list) return;
+
+  const search = (
+    document.querySelector("#appointmentSearch")?.value || ""
+  ).trim().toLowerCase();
+
+  const filtered = appointments.filter(item =>
+    String(item.customer || "").toLowerCase().includes(search)
+  );
+
+  if (!filtered.length) {
+    list.innerHTML = "<p>هنوز نوبتی ثبت نشده است.</p>";
+    return;
+  }
+
+  list.innerHTML = filtered.map(item => `
+    <div class="appointment-row" style="padding:15px;margin-bottom:12px;border-radius:12px;background:#1b2a40">
+      <strong>${item.customer || ""}</strong>
+      <p>تاریخ: ${item.date || ""}</p>
+      <p>ساعت: ${item.time || ""}</p>
+      <p>خدمت: ${item.service || ""}</p>
+      <p>مبلغ: ${Number(item.price || 0).toLocaleString("fa-IR")} تومان</p>
+      <p>وضعیت: ${item.status || "waiting"}</p>
+    </div>
+  `).join("");
+}
+
+document.querySelector("#appointmentSearch")
+  ?.addEventListener("input", renderAllAppointments);
+
+renderAllAppointments();
+
 
 document.querySelectorAll(".nav-link").forEach(link => {
   link.addEventListener("click", event => {
