@@ -237,17 +237,49 @@ const pageNames = {
   dashboard: "داشبورد", appointments: "نوبت‌ها", customers: "مشتریان",
   services: "خدمات", schedule: "ساعات کاری", reports: "گزارش‌ها", settings: "تنظیمات"
 };
+
 function showPage(page) {
   const isDashboard = page === "dashboard";
-  $("#dashboardPage").classList.toggle("hidden", !isDashboard);
-  $("#placeholderPage").classList.toggle("hidden", isDashboard);
-  $("#pageTitle").textContent = pageNames[page] || "داشبورد";
-  $("#placeholderTitle").textContent = `بخش ${pageNames[page] || ""} در حال آماده‌سازی است`;
+  const isAppointments = page === "appointments";
+
+  const dashboard = document.querySelector("#dashboardPage");
+  const appointmentsPage = document.querySelector("#appointmentsPage");
+  const placeholder = document.querySelector("#placeholderPage");
+
+  if (dashboard) {
+    dashboard.classList.toggle("hidden", !isDashboard);
+  }
+
+  if (appointmentsPage) {
+    appointmentsPage.classList.toggle("hidden", !isAppointments);
+  }
+
+  if (placeholder) {
+    placeholder.classList.toggle(
+      "hidden",
+      isDashboard || isAppointments
+    );
+  }
+
+  const pageTitle = document.querySelector("#pageTitle");
+
+  if (pageTitle) {
+    pageTitle.textContent = isAppointments
+      ? "نوبت‌ها"
+      : isDashboard
+        ? "داشبورد"
+        : "بخش در حال آماده‌سازی";
+  }
+
   document.querySelectorAll(".nav-link").forEach(link => {
     link.classList.toggle("active", link.dataset.page === page);
   });
-  $("#sidebar").classList.remove("open");
+
+  if (isAppointments && typeof renderAllAppointments === "function") {
+    renderAllAppointments();
+  }
 }
+
 document.querySelectorAll(".nav-link").forEach(link => {
   link.addEventListener("click", event => {
     event.preventDefault();
